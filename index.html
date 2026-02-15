@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider Mission 🕷</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1a0000, #000000 70%);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    text-align:center;
+}
+
+.container{
+    animation:fadeIn 0.8s ease-in-out;
+}
+
+h1{
+    font-size:1.8rem;
+    margin-bottom:30px;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#b30000;
+    color:white;
+    box-shadow:0 0 15px red;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px crimson;
+}
+
+.hidden{ display:none; }
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    margin:10px 0;
+}
+
+.web{
+    position:absolute;
+    width:5px;
+    height:100vh;
+    background:white;
+    left:50%;
+    top:0;
+    animation:webShoot 0.5s linear forwards;
+}
+
+@keyframes webShoot{
+    from{height:0;}
+    to{height:100vh;}
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+.gift{
+    font-size:4rem;
+    animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+    from{transform:translateY(0);}
+    to{transform:translateY(-15px);}
+}
+
+.card{
+    background:#111;
+    padding:20px;
+    border:2px solid red;
+    border-radius:15px;
+    box-shadow:0 0 20px red;
+}
+</style>
+</head>
+<body>
+
+<div id="app" class="container">
+    <h1>🕷 Are you Rahat?</h1>
+    <button onclick="next('no1')">No</button>
+    <button onclick="next('yes1')">Yes</button>
+</div>
+
+<script>
+
+function webEffect(){
+    const web = document.createElement("div");
+    web.className="web";
+    document.body.appendChild(web);
+    setTimeout(()=> web.remove(),500);
+}
+
+function next(step){
+    webEffect();
+    const app = document.getElementById("app");
+
+    if(step==='no1'){
+        app.innerHTML=`<h1>Think Again</h1>
+        <button onclick="next('no2')">Think Again</button>`;
+    }
+
+    else if(step==='no2'){
+        app.innerHTML=`<h1>Think again you dumb tall fatty 😆</h1>
+        <button onclick="next('finalChoice')">Click</button>`;
+    }
+
+    else if(step==='finalChoice'){
+        app.innerHTML=`<h1>Final Decision 😏</h1>
+        <button onclick="next('jokeAsk')">Yes</button>
+        <button onclick="next('jokeAsk')">Yes</button>`;
+    }
+
+    else if(step==='yes1'){
+        next('jokeAsk');
+    }
+
+    else if(step==='jokeAsk'){
+        app.innerHTML=`<h1>Do you wanna hear a joke?</h1>
+        <button onclick="next('joke')">Yes</button>
+        <button onclick="next('forceJoke')">No</button>`;
+    }
+
+    else if(step==='forceJoke'){
+        app.innerHTML=`<h1>You HAVE to hear it KR Rahat 😎</h1>
+        <button onclick="next('joke')">Fine...</button>`;
+    }
+
+    else if(step==='joke'){
+        app.innerHTML=`<h1>Joke Time 😂</h1>
+        <p>Why don’t programmers like nature?<br>
+        Because it has too many bugs 🐛😆</p>
+        <button onclick="next('uap')">Next Mission</button>`;
+    }
+
+    else if(step==='uap'){
+        app.innerHTML=`<h1>Click only if you are a student of UAP</h1>
+        <button onclick="next('advice')">Click</button>`;
+    }
+
+    else if(step==='advice'){
+        app.innerHTML=`<h1>Mission Advice 📜</h1>
+        <ul>
+        <li>📚 Go to class</li>
+        <li>🎓 Bring CG 4.00</li>
+        <li>💻 Don't use computer too much</li>
+        <li>🎮 Don't play Roblox too much</li>
+        <li>🙏 Respect your big brother Ifti</li>
+        <li>🤝 Give salam to everyone</li>
+        </ul>
+        <button onclick="next('finish')">Let's Finish This Job</button>`;
+    }
+
+    else if(step==='finish'){
+        app.innerHTML=`<h1>Click to open your reward 🎁</h1>
+        <div class="gift">🎁</div>
+        <button onclick="next('reward')">Open Gift</button>`;
+    }
+
+    else if(step==='reward'){
+        app.innerHTML=`<div class="card">
+        <h2>🔥 RARE EDITION CARD 🔥</h2>
+        <p>Name: KR Rahat</p>
+        <p>Weight: 70 kg</p>
+        <p>Status: Legendary Student</p>
+        </div>`;
+    }
+}
+</script>
+
+</body>
+</html>
